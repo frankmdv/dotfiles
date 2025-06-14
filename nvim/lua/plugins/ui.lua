@@ -1,45 +1,18 @@
 return {
-  -- Provides a color scheme that modifies both the neovim
-  -- graphical interface and the syntax highlighting colors of
-  -- programming languages.
   {
-    "rmehri01/onenord.nvim",
+    "gbprod/nord.nvim",
     lazy = false,
     priority = 1000,
-    opts = function()
-      local colors = require("onenord.colors").load()
-
-      local opts = {
-        theme = "dark",
-        styles = {
-          diagnostics = "NONE",
-        },
-        disable = {
-          background = true,
-        },
-        custom_highlights = {
-          dark = {
-            -- overwrites the display format of some of the visual elements
-            -- of the editor.
-            CursorLine = { bg = colors.highlight },
-            IncSearch = { fg = colors.yellow, bg = colors.light_gray, style = "bold" },
-          },
-        },
-        -- custom theme colors are added
-        custom_colors = {
-          white = "#FFFFFF",
-        },
-      }
-
-      return opts
+    config = function()
+      require("nord").setup({
+        transparent = true,
+      })
+      vim.cmd.colorscheme("nord")
     end,
   },
-
-  -- Adds a status bar that displays useful information such as publisher
-  -- status, Git version control data, or custom information according to
-  -- the developer's needs.
   {
     "nvim-lualine/lualine.nvim",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = function()
       local opts = {
         options = {
@@ -72,10 +45,6 @@ return {
       return opts
     end,
   },
-
-  -- Adds a top bar that displays information about the buffers being used in the
-  -- current Neovim session and allows interacting with them, making it possible
-  -- to select or close open buffers.
   {
     "akinsho/bufferline.nvim",
     opts = {
@@ -88,7 +57,7 @@ return {
             text_align = "center",
           },
         },
-        always_show_bufferline = true,
+        always_show_bufferline = false,
       },
     },
   },
