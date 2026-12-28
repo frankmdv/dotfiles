@@ -8,7 +8,12 @@ return {
     opts = {
       default_file_explorer = true,
       view_options = { show_hidden = true },
-      keymaps = { ["q"] = "actions.close" },
+      keymaps = {
+        ["q"] = "actions.close",
+        -- Libres para moverse entre ventanas
+        ["<C-h>"] = false,
+        ["<C-l>"] = false,
+      },
     },
   },
 

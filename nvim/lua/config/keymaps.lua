@@ -7,12 +7,6 @@ map("n", "<Esc>", "<cmd>nohlsearch<CR>")
 map({ "n", "i", "x" }, "<C-s>", "<cmd>w<CR><Esc>", { desc = "Guardar" })
 map("n", "<leader>qq", "<cmd>qa<CR>", { desc = "Salir de todo" })
 
--- Moverse entre ventanas
-map("n", "<C-h>", "<C-w>h", { desc = "Ventana izquierda" })
-map("n", "<C-j>", "<C-w>j", { desc = "Ventana abajo" })
-map("n", "<C-k>", "<C-w>k", { desc = "Ventana arriba" })
-map("n", "<C-l>", "<C-w>l", { desc = "Ventana derecha" })
-
 -- Redimensionar
 map("n", "<C-Up>", "<cmd>resize +2<CR>")
 map("n", "<C-Down>", "<cmd>resize -2<CR>")
