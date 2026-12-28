@@ -89,7 +89,7 @@ return {
           end
 
           map("gd", tb("lsp_definitions"), "Ir a definición")
-          map("gr", tb("lsp_references"), "Referencias")
+          map("grr", tb("lsp_references"), "Referencias")
           map("gI", tb("lsp_implementations"), "Implementaciones")
           map("gy", tb("lsp_type_definitions"), "Definición de tipo")
           map("gD", vim.lsp.buf.declaration, "Declaración")

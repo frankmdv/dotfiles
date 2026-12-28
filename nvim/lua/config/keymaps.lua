@@ -40,7 +40,7 @@ map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true })
 map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true })
 
 -- Pegar sin pisar el registro
-map("x", "p", [["_dP]], { desc = "Pegar sin sobrescribir registro" })
+map("x", "p", "P", { desc = "Pegar sin sobrescribir registro" })
 
 -- Diagnósticos
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Diagnóstico de línea" })
