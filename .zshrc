@@ -7,6 +7,9 @@ source ~/.config/zsh/znap/znap.zsh  # Start Znap
 znap source marlonrichert/zsh-autocomplete
 znap source zsh-users/zsh-syntax-highlighting
 
+
+export PATH="$HOME/.local/bin:$PATH"
+
 # ZSH config
 export ZSH="$HOME/.oh-my-zsh"
 
@@ -16,3 +19,8 @@ source $ZSH/oh-my-zsh.sh
 
 # User configuration
 export EDITOR=/usr/bin/nvim
+
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/frankmdv/.local/bin:$PATH"
