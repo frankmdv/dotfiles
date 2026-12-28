@@ -58,6 +58,7 @@ lua/plugins/          Un archivo por área
 | | mini.surround | Añadir, borrar y cambiar delimitadores |
 | | mini.ai | Más objetos de texto |
 | | nvim-ts-autotag | Cierra y renombra etiquetas HTML/JSX |
+| `navigation.lua` | smart-splits.nvim, backend-kitty | Navegación entre ventanas y paneles de kitty |
 | `treesitter.lua` | nvim-treesitter | Resaltado, indentación y plegado |
 | | nvim-treesitter-context | Contexto fijo en la parte superior |
 | `lsp.lua` | nvim-lspconfig | Servidores LSP |
@@ -100,7 +101,7 @@ Para añadir un lenguaje: su herramienta en `tools` (`lsp.lua`), el parser en `p
 | `<C-s>` | Guardar (normal, inserción y visual) |
 | `<leader>qq` | Salir de todo |
 | `<Esc>` | Limpiar el resaltado de búsqueda |
-| `<C-h/j/k/l>` | Moverse entre ventanas |
+| `<C-h/j/k/l>` | Moverse entre ventanas y paneles de kitty |
 | `<C-flechas>` | Redimensionar la ventana |
 | `<S-h>` / `<S-l>` | Buffer anterior / siguiente |
 | `<leader>bd` / `<leader>bo` | Cerrar buffer / cerrar los demás |

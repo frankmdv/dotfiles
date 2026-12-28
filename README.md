@@ -15,7 +15,8 @@ Configuración personal para Linux (Fedora). Cada herramienta vive en este repos
 
 ```sh
 sudo dnf install neovim kitty zsh git gcc make curl unzip \
-  ripgrep fd-find tree-sitter-cli nodejs nodejs-npm python3 lazygit wl-clipboard
+  ripgrep fd-find tree-sitter-cli nodejs nodejs-npm python3 lazygit wl-clipboard \
+  fzf zoxide
 ```
 
 - **C#:** instala además el SDK de .NET, por ejemplo `dotnet-sdk-10.0`.
@@ -52,9 +53,19 @@ ln -s "$PWD/.zshrc" ~/.zshrc
 
 - `kitty.conf`: punto de entrada, incluye `appearance.conf`.
 - `appearance.conf`: tema Nord, opacidad 0.91 y FiraCode Nerd Font a 13 pt.
+- `navigation.conf`: paneles y navegación compartida con Neovim.
+- `navigate.py`: cambia de panel o, si no hay vecino, envía la tecla al programa.
 - `themes/`: temas disponibles. Para cambiar, edita la línea `include` de `appearance.conf` y recarga con `Ctrl+Shift+F5`.
 
-No hay atajos propios: se usan los de kitty por defecto.
+| Atajo | Acción |
+|---|---|
+| `Ctrl+Shift+Enter` | Nuevo panel en el mismo directorio |
+| `Ctrl+H/J/K/L` | Moverse entre paneles de kitty y ventanas de Neovim |
+| `Ctrl+Shift+L` | Ampliar el panel actual / volver a ver todos |
+
+Si no hay panel a la derecha, `Ctrl+L` limpia la pantalla como siempre.
+
+La integración usa el control remoto de kitty, limitado a un socket en `$XDG_RUNTIME_DIR`. Los cambios en esa opción requieren cerrar y abrir kitty.
 
 ## zsh
 
@@ -64,5 +75,15 @@ No hay atajos propios: se usan los de kitty por defecto.
 | zsh-autocomplete | Autocompletado mientras escribes |
 | zsh-syntax-highlighting | Resaltado de comandos |
 | Oh My Zsh | Tema `agnoster` y plugin `git` (alias como `gst` o `gp`) |
+| [fzf](https://github.com/junegunn/fzf) | Búsqueda difusa |
+| [zoxide](https://github.com/ajeetdsouza/zoxide) | Saltar a directorios frecuentes |
+
+| Atajo | Acción |
+|---|---|
+| `Ctrl+R` | Buscar en el historial |
+| `Ctrl+T` | Insertar la ruta de un archivo |
+| `Alt+C` | Entrar en un subdirectorio |
+| `z <nombre>` | Saltar a un directorio ya visitado |
+| `zi` | Elegir de la lista de directorios visitados |
 
 También añade `~/.local/bin` al `PATH` y define `nvim` como `EDITOR`. `~/.config/zsh` solo contiene descargas de Znap, por eso no se versiona.
