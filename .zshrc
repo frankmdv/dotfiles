@@ -24,3 +24,11 @@ export EDITOR=/usr/bin/nvim
 
 # Added by Antigravity CLI installer
 export PATH="/home/frankmdv/.local/bin:$PATH"
+
+# fzf: Ctrl+R historial, Ctrl+T archivos, Alt+C directorios
+if (( $+commands[fzf] )) && [[ -r /usr/share/fzf/shell/key-bindings.zsh ]]; then
+  source /usr/share/fzf/shell/key-bindings.zsh
+fi
+
+# zoxide: z <parte del nombre> salta a un directorio, zi elige de una lista
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
