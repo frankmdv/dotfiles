@@ -4,60 +4,68 @@ return {
     lazy = false,
     priority = 1000,
     config = function()
-      require("nord").setup({
-        transparent = true,
-      })
+      require("nord").setup({ transparent = true })
       vim.cmd.colorscheme("nord")
     end,
   },
+
+  { "echasnovski/mini.icons", lazy = true, opts = {}, init = function()
+    package.preload["nvim-web-devicons"] = function()
+      require("mini.icons").mock_nvim_web_devicons()
+      return package.loaded["nvim-web-devicons"]
+    end
+  end },
+
   {
     "nvim-lualine/lualine.nvim",
-    dependencies = { "nvim-tree/nvim-web-devicons" },
-    opts = function()
-      local opts = {
-        options = {
-          component_separators = { left = "|", right = "|" },
-          section_separators = { left = "", right = "" },
-        },
-        sections = {
-          lualine_a = {
-            {
-              "mode",
-              fmt = function(mode)
-                local sub = string.sub
-                return sub(mode, 2, 2) == "-" and sub(mode, 3, 3) or sub(mode, 1, 1)
-              end,
-            },
-          },
-          lualine_b = { "branch" },
-          lualine_x = {
-            {
-              "filetype",
-              padding = { right = 1 },
-            },
-            "encoding",
-          },
-          lualine_y = { "progress" },
-          lualine_z = { "location" },
-        },
-        extensions = { "neo-tree", "mason", "lazy" },
-      }
-      return opts
-    end,
-  },
-  {
-    "akinsho/bufferline.nvim",
+    event = "VeryLazy",
     opts = {
       options = {
-        offsets = {
+        theme = "nord",
+        globalstatus = true,
+        component_separators = { left = "|", right = "|" },
+        section_separators = { left = "", right = "" },
+      },
+      sections = {
+        lualine_a = {
           {
-            filetype = "neo-tree",
-            text = "File Explorer",
-            highlight = "Directory",
-            text_align = "center",
+            "mode",
+            fmt = function(mode)
+              return mode:sub(2, 2) == "-" and mode:sub(3, 3) or mode:sub(1, 1)
+            end,
           },
         },
-        always_show_bufferline = false,
+        lualine_b = { "branch", "diff" },
+        lualine_c = { { "filename", path = 1 }, "diagnostics" },
+        lualine_x = { "filetype", "encoding" },
+        lualine_y = { "progress" },
+        lualine_z = { "location" },
+      },
+      extensions = { "oil", "mason", "lazy", "quickfix", "nvim-dap-ui" },
+    },
+  },
+
+  {
+    "folke/which-key.nvim",
+    event = "VeryLazy",
+    opts = {
+      spec = {
+        { "<leader>b", group = "buffer" },
+        { "<leader>c", group = "código" },
+        { "<leader>d", group = "debug" },
+        { "<leader>f", group = "buscar" },
+        { "<leader>g", group = "git" },
+        { "<leader>m", group = "markdown" },
+        { "<leader>q", group = "salir" },
+      },
+    },
+    keys = {
+      {
+        "<leader>?",
+        function()
+          require("which-key").show({ global = false })
+        end,
+        desc = "Atajos del buffer",
       },
     },
   },

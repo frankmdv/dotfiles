@@ -1,39 +1,49 @@
-local utils = require("utils.maps")
+local map = vim.keymap.set
 
--- Windows
-vim.keymap.set("n", "<leader>wd", "<C-W>c", { desc = "delete window" })
-vim.keymap.set("n", "<leader>wx", "<cmd>split<cr>", { desc = "vertical split" })
-vim.keymap.set("n", "<leader>wy", "<cmd>vsplit<cr>", { desc = "horizontal split" })
+-- Limpiar búsqueda
+map("n", "<Esc>", "<cmd>nohlsearch<CR>")
+
+-- Guardar / salir
+map({ "n", "i", "x" }, "<C-s>", "<cmd>w<CR><Esc>", { desc = "Guardar" })
+map("n", "<leader>qq", "<cmd>qa<CR>", { desc = "Salir de todo" })
+
+-- Moverse entre ventanas
+map("n", "<C-h>", "<C-w>h", { desc = "Ventana izquierda" })
+map("n", "<C-j>", "<C-w>j", { desc = "Ventana abajo" })
+map("n", "<C-k>", "<C-w>k", { desc = "Ventana arriba" })
+map("n", "<C-l>", "<C-w>l", { desc = "Ventana derecha" })
+
+-- Redimensionar
+map("n", "<C-Up>", "<cmd>resize +2<CR>")
+map("n", "<C-Down>", "<cmd>resize -2<CR>")
+map("n", "<C-Left>", "<cmd>vertical resize -2<CR>")
+map("n", "<C-Right>", "<cmd>vertical resize +2<CR>")
 
 -- Buffers
-vim.keymap.set("n", "<tab>", "<cmd>bn<cr>", { desc = "next buffer" })
-vim.keymap.set("n", "<S-tab>", "<cmd>bp<cr>", { desc = "prev buffer" })
-vim.keymap.set("n", "<C-s>", ":w<cr>", { desc = "save buffer" })
-vim.keymap.set("n", "<M-s>", ":wq<cr>", { desc = "save and exit buffer" })
-vim.keymap.set("n", "<C-q>", function()
-  local modified = vim.api.nvim_buf_get_option(0, "modified")
+map("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Buffer anterior" })
+map("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Buffer siguiente" })
+map("n", "<leader>bd", "<cmd>bdelete<CR>", { desc = "Cerrar buffer" })
+map("n", "<leader>bo", "<cmd>%bdelete|edit #|bdelete #<CR>", { desc = "Cerrar otros buffers" })
 
-  if not modified then
-    vim.cmd("q!")
-    return
-  end
+-- Mover líneas
+map("n", "<A-j>", "<cmd>m .+1<CR>==", { desc = "Mover línea abajo" })
+map("n", "<A-k>", "<cmd>m .-2<CR>==", { desc = "Mover línea arriba" })
+map("x", "<A-j>", ":m '>+1<CR>gv=gv", { desc = "Mover selección abajo", silent = true })
+map("x", "<A-k>", ":m '<-2<CR>gv=gv", { desc = "Mover selección arriba", silent = true })
 
-  local answer = vim.fn.input("¿exit without saving? (y/n): ")
-  if answer:lower() == "y" then
-    vim.cmd("q!")
-  else
-    vim.notify("instruction cancelled", vim.log.levels.INFO, { title = "aborted exit" })
-  end
-end, { desc = "confirm forced exit" })
+-- Indentar sin perder la selección
+map("x", "<", "<gv")
+map("x", ">", ">gv")
 
--- Jump history
-vim.keymap.set("n", "<C-i>", "<C-i>", { desc = "forward nav in the jump history" })
+-- Movimiento por líneas visuales cuando hay wrap
+map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true })
+map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true })
 
+-- Pegar sin pisar el registro
+map("x", "p", [["_dP]], { desc = "Pegar sin sobrescribir registro" })
 
--- Increment and decrement
-vim.keymap.set("n", "+", "<C-a>", { desc = "increment value" })
-vim.keymap.set("n", "-", "<C-x>", { desc = "decrement value" })
+-- Diagnósticos
+map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Diagnóstico de línea" })
 
-
--- Command mode
-vim.keymap.set({ "n", "v" }, ";", ":", { desc = "enter to command mode" })
+-- Terminal
+map("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Salir de modo terminal" })

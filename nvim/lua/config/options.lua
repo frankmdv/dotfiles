@@ -1,18 +1,64 @@
 local opt = vim.opt
-local g = vim.g
 
-g.mapleader = " "
-g.maplocalleader = "\\"
-
+-- UI
 opt.number = true
 opt.relativenumber = true
-opt.expandtab = true
-opt.hlsearch = true
-opt.incsearch = true
+opt.cursorline = true
+opt.signcolumn = "yes"
 opt.termguicolors = true
-opt.wrap = false
 opt.showmode = false
-opt.tabstop = 2
+opt.scrolloff = 8
+opt.sidescrolloff = 8
+opt.splitright = true
+opt.splitbelow = true
+opt.wrap = false
+opt.list = true
+opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+opt.fillchars = { eob = " " }
+opt.pumheight = 10
+opt.winborder = "rounded"
+opt.laststatus = 3
+
+-- Edición
+opt.expandtab = true
 opt.shiftwidth = 2
+opt.tabstop = 2
+opt.softtabstop = 2
+opt.smartindent = true
+opt.breakindent = true
 opt.clipboard = "unnamedplus"
-opt.fillchars:append({ eob = " " })
+opt.mouse = "a"
+opt.undofile = true
+opt.confirm = true
+opt.virtualedit = "block"
+
+-- Búsqueda
+opt.ignorecase = true
+opt.smartcase = true
+opt.inccommand = "split"
+
+-- Rendimiento
+opt.updatetime = 250
+opt.timeoutlen = 300
+
+-- Folds con treesitter
+opt.foldmethod = "expr"
+opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+opt.foldlevel = 99
+opt.foldlevelstart = 99
+
+-- Diagnósticos
+vim.diagnostic.config({
+  severity_sort = true,
+  update_in_insert = false,
+  virtual_text = { spacing = 2, prefix = "●" },
+  float = { border = "rounded", source = true },
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = "",
+      [vim.diagnostic.severity.WARN] = "",
+      [vim.diagnostic.severity.INFO] = "",
+      [vim.diagnostic.severity.HINT] = "",
+    },
+  },
+})
