@@ -2,12 +2,11 @@
 
 Configuración personal para Linux (Fedora). Cada herramienta vive en este repositorio y se enlaza desde su ubicación habitual.
 
-| Carpeta | Herramienta | Se enlaza en | Estado |
-|---|---|---|---|
-| [`nvim/`](nvim/README.md) | Neovim | `~/.config/nvim` | En uso |
-| `kitty/` | Terminal kitty | `~/.config/kitty` | En uso |
-| `.zshrc` | zsh | `~/.zshrc` | En uso |
-| `qtile/`, `picom/`, `rofi/` | Escritorio X11 | `~/.config/<nombre>` | Sin enlazar actualmente |
+| Carpeta | Herramienta | Se enlaza en |
+|---|---|---|
+| [`nvim/`](nvim/README.md) | Neovim | `~/.config/nvim` |
+| `kitty/` | Terminal kitty | `~/.config/kitty` |
+| `.zshrc` | zsh | `~/.zshrc` |
 
 ## Instalación
 
