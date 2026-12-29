@@ -12,6 +12,7 @@ Tecla líder: `<Space>`. Pulsa `<Space>` y espera para ver los atajos, o `<Space
 - [Atajos](#atajos)
 - [Comandos](#comandos)
 - [Comportamiento automático](#comportamiento-automático)
+- [Solución de problemas](#solución-de-problemas)
 
 ## Dependencias
 
@@ -212,3 +213,17 @@ No hay comandos propios. Estos, de Neovim y los plugins, son los más útiles pa
 - Activa ajuste de línea y corrector en Markdown, texto y commits.
 - Usa 4 espacios en C# y Python, y 2 en el resto.
 - Cierra con `q` las ventanas de ayuda, quickfix y similares.
+
+## Solución de problemas
+
+### Python deja de funcionar tras actualizar Fedora
+
+Aparece `Client basedpyright quit with exit code 1` o no arranca la depuración. Ocurre cuando Fedora cambia de versión de Python (por ejemplo, de 3.14 a 3.15), porque `basedpyright` y `debugpy` quedan instalados para la anterior.
+
+Abre `:Mason` y reinstálalos:
+
+```vim
+:MasonInstall --force basedpyright debugpy
+```
+
+Después, reinicia Neovim.
