@@ -25,9 +25,8 @@ Tecla líder: `<Space>`. Pulsa `<Space>` y espera para ver los atajos, o `<Space
 | `python3` | Herramientas de Python (`debugpy`) |
 | SDK de .NET | C#: Roslyn, CSharpier y depuración |
 | `lazygit` | `<leader>gg` |
-| `wl-clipboard` (Wayland) o `xclip` (X11) | Portapapeles del sistema |
+| `wl-clipboard` | Portapapeles del sistema |
 | Una [Nerd Font](https://www.nerdfonts.com) | Iconos |
-| `fd` (opcional) | Alternativa a `ripgrep` para buscar archivos |
 
 El comando de instalación para Fedora está en el [README general](../README.md#instalación).
 

@@ -14,12 +14,12 @@ Configuración personal para Linux (Fedora). Cada herramienta vive en este repos
 
 ```sh
 sudo dnf install neovim kitty zsh git gcc make curl unzip \
-  ripgrep fd-find tree-sitter-cli nodejs nodejs-npm python3 lazygit wl-clipboard \
-  fzf zoxide
+  ripgrep tree-sitter-cli nodejs nodejs-npm python3 lazygit wl-clipboard \
+  fzf zoxide dotnet-sdk-10.0
 ```
 
-- **C#:** instala además el SDK de .NET, por ejemplo `dotnet-sdk-10.0`.
-- **X11:** usa `xclip` en lugar de `wl-clipboard`.
+Además:
+
 - **Fuente:** [FiraCode Nerd Font](https://www.nerdfonts.com/font-downloads), en `~/.fonts`. Sin ella no se ven los iconos.
 - **[Oh My Zsh](https://ohmyz.sh):** `.zshrc` lo carga desde `~/.oh-my-zsh`. Clónalo así para no tocar `.zshrc`:
 
